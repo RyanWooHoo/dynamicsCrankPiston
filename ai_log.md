@@ -7,7 +7,7 @@ The assignment encourages AI tools, but requires that the system choice and high
 | Tool | Used for |
 |---|---|
 | **Perplexity Computer** (agent mode; orchestrator model Claude) | Project planning, the Python analysis code, STEP mass-property extraction, figures, animations, README and derivation drafts |
-| CAD software ✏️ (confirm: STEP header says Autodesk Translation Framework, i.e. Fusion 360) | All CAD: piston, con-rod, crankshaft section, full V10 crank, STEP export positioned at TDC. **Done by me, no AI.** |
+|**Autodesk Fusion** | All CAD: piston, con-rod, crankshaft section, full V10 crank, STEP export positioned at TDC. **Done by me, no AI.** |
 
 ## Decisions made by me (not the AI)
 
