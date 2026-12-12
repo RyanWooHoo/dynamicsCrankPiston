@@ -1,0 +1,148 @@
+{
+  "params": {
+    "bore_mm": 88.0,
+    "stroke_mm": 49.0,
+    "rod_mm": 120.0,
+    "lambda": 0.2041666666666667,
+    "displacement_cc": 298.0240454901421,
+    "omega_rad_s": 1466.0765716752367,
+    "mean_piston_speed_m_s": 22.866666666666667,
+    "rod_rotating_mass_kg": 0.2246789204,
+    "rod_reciprocating_mass_kg": 0.10116307960000001,
+    "I_rod_G": 0.0008394270875560236,
+    "I_rod_two_mass": 0.001004476543010688,
+    "I_crank_O": 0.00025439109244735497
+  },
+  "gas_cycle": {
+    "p_max_bar": 103.55178340360057,
+    "theta_pmax_deg": 11.099999999989137,
+    "imep_bar": 16.280340374640264,
+    "work_J": 485.1932900406788,
+    "Q_released_J": 824.5634795192195,
+    "eta_indicated_fuel": 0.3765916310131663,
+    "indicated_power_per_cyl_kW": 56.605883838079194
+  },
+  "kinematics": {
+    "a_TDC_m_s2": 63411.20303951382,
+    "a_TDC_g": 6463.935070286831,
+    "a_BDC_m_s2": -41908.44214722193,
+    "v_max_m_s": 36.660967710193,
+    "theta_vmax_deg": 79.0,
+    "rod_w_max": 299.32396671702753,
+    "rod_a_max": 448274.2393854719,
+    "phi_max_deg": 11.780720864086934
+  },
+  "dynamics": {
+    "T_mean": 38.61063799910686,
+    "T_max": 361.19166521097713,
+    "T_min": -362.25237784671697,
+    "F_gas_max_kN": 62.372537700534515,
+    "F_inertia_piston_TDC_kN_toward_head": 22.687260223477253,
+    "rod_big_end_compression_max_kN": 32.30936207554662,
+    "rod_big_end_tension_max_kN": 40.866165883104884,
+    "rod_small_end_compression_max_kN": 40.35835621978822,
+    "rod_small_end_tension_max_kN": 22.623194410735042,
+    "side_thrust_max_kN": 2.9547555745455445,
+    "big_end_load_max_kN": 40.86620940068978,
+    "power_kW_per_cyl": 56.606151787924205,
+    "power_V10_hp": 759.1008688202254,
+    "V10_torque_ripple_pct": 118.98307809546955,
+    "single_cyl_torque_ripple_pct": 1873.6909840091969
+  },
+  "counterweight": {
+    "options": {
+      "none": {
+        "cw_mass_g": 0,
+        "cw_thickness_mm": 0,
+        "cw_I_kgmm2": 0,
+        "main_peak_kN": 49.68806535031015,
+        "main_mean_kN": 31.141236474394788,
+        "main_rms_kN": 32.60377267342417,
+        "main_peak_inertia_only_kN": 49.74888658408365,
+        "shake_peak_kN": 49.759869310723644,
+        "shake_x_peak_kN": 20.657736506628293,
+        "shake_y_peak_kN": 49.759869310723644
+      },
+      "crank only": {
+        "cw_mass_g": 109.01115657695846,
+        "cw_thickness_mm": 1.8506994160374848,
+        "cw_I_kgmm2": 537.752035394136,
+        "main_peak_kN": 40.86086360728781,
+        "main_mean_kN": 23.420170505573406,
+        "main_rms_kN": 24.977356191237238,
+        "main_peak_inertia_only_kN": 40.92163276674276,
+        "shake_peak_kN": 40.93368489282878,
+        "shake_x_peak_kN": 11.831552088733424,
+        "shake_y_peak_kN": 40.93368489282878
+      },
+      "100% rotating": {
+        "cw_mass_g": 255.14125268942806,
+        "cw_thickness_mm": 4.331572860857097,
+        "cw_I_kgmm2": 1258.6117995169486,
+        "main_peak_kN": 34.15081573890945,
+        "main_mean_kN": 14.94854557074366,
+        "main_rms_kN": 16.721686635853136,
+        "main_peak_inertia_only_kN": 29.088647141766476,
+        "shake_peak_kN": 29.10213280409536,
+        "shake_x_peak_kN": 5.4569682106375695e-15,
+        "shake_y_peak_kN": 29.10213280409536
+      },
+      "rot + 50% recip": {
+        "cw_mass_g": 404.3884455562601,
+        "cw_thickness_mm": 6.86536574368816,
+        "cw_I_kgmm2": 1994.8482019290313,
+        "main_peak_kN": 45.98268692199661,
+        "main_mean_kN": 13.407597561626105,
+        "main_rms_kN": 14.7312960987052,
+        "main_peak_inertia_only_kN": 17.003252450709486,
+        "shake_peak_kN": 17.018202228000394,
+        "shake_x_peak_kN": 12.08393057609496,
+        "shake_y_peak_kN": 17.018202228000394
+      },
+      "rot + 100% recip": {
+        "cw_mass_g": 553.635638423092,
+        "cw_thickness_mm": 9.399158626519222,
+        "cw_I_kgmm2": 2731.0846043411134,
+        "main_peak_kN": 57.920018634575094,
+        "main_mean_kN": 18.75092266078929,
+        "main_rms_kN": 21.129367021633048,
+        "main_peak_inertia_only_kN": 24.77501263488408,
+        "shake_peak_kN": 24.68788319146993,
+        "shake_x_peak_kN": 24.16786115218991,
+        "shake_y_peak_kN": 5.040442818258445
+      }
+    },
+    "sweep_min_rms_fraction": 0.3500000000000001,
+    "sweep_min_rms_kN": 14.322280127935825,
+    "sweep_min_peak_fraction": -0.09999999999999998,
+    "sweep_min_peak_kN": 31.810179386043508,
+    "sweep_min_shake_fraction": 0.6000000000000001
+  },
+  "free_dynamics": {
+    "none": {
+      "rpm_min": 12173.117393133354,
+      "rpm_max": 16306.72832835602,
+      "Cs": 0.2991493899518855
+    },
+    "crank only": {
+      "rpm_min": 12761.840101124368,
+      "rpm_max": 15459.659103970274,
+      "Cs": 0.19407431368717837
+    },
+    "100% rotating": {
+      "rpm_min": 13135.545139000615,
+      "rpm_max": 14978.413753206503,
+      "Cs": 0.13214054109265314
+    },
+    "rot + 50% recip": {
+      "rpm_min": 13339.286463816401,
+      "rpm_max": 14731.94862286569,
+      "Cs": 0.09970362359589922
+    },
+    "rot + 100% recip": {
+      "rpm_min": 13465.315541999349,
+      "rpm_max": 14584.654756871489,
+      "Cs": 0.08006871997563597
+    }
+  }
+}

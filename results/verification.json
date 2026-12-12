@@ -1,0 +1,156 @@
+[
+  {
+    "check": "v_A closed-form vs finite difference (rel)",
+    "value": 1.645053373966524e-08,
+    "tol": 1e-05,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "a_A closed-form vs finite difference (rel)",
+    "value": 1.6450533688408455e-08,
+    "tol": 1e-05,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "v_P closed-form vs finite difference (rel)",
+    "value": 1.987929018362046e-08,
+    "tol": 1e-05,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "a_P closed-form vs finite difference (rel)",
+    "value": 2.4468613312285723e-08,
+    "tol": 1e-05,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "v_G closed-form vs finite difference (rel)",
+    "value": 1.695499982326741e-08,
+    "tol": 1e-05,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "a_G closed-form vs finite difference (rel)",
+    "value": 1.926941602579071e-08,
+    "tol": 1e-05,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "rod \u03c9 closed-form vs finite difference (rel)",
+    "value": 1.5764835298935357e-08,
+    "tol": 1e-05,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "rod \u03b1 closed-form vs finite difference (rel)",
+    "value": 1.8597032716852816e-08,
+    "tol": 1e-05,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "rod length constraint |P-A| - l (m)",
+    "value": 2.7755575615628914e-17,
+    "tol": 1e-12,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "v_P = v_A + \u03c9_rod \u00d7 r_AP (rel)",
+    "value": 3.8762828426515493e-16,
+    "tol": 1e-12,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "series accel error (\u03bb) / \u03bb\u00b3  \u2212 1/2  (expected leading coeff)",
+    "value": 0.016195074509236185,
+    "tol": 0.1,
+    "passed": true,
+    "detail": "err=0.00439"
+  },
+  {
+    "check": "series error convergence ratio e(\u03bb)/e(\u03bb/2) \u2212 8",
+    "value": 0.1945135712341859,
+    "tol": 0.5,
+    "passed": true,
+    "detail": "ratio=8.19"
+  },
+  {
+    "check": "Newton-Euler inertia torque vs Lagrange \u00bdJ'\u03c9\u00b2 (rel)",
+    "value": 7.831404481903954e-16,
+    "tol": 1e-10,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "inertia torque cycle mean (N m) = 0",
+    "value": -5.820766091346741e-15,
+    "tol": 1e-08,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "block force = shaking force, no CW (rel)",
+    "value": 2.9244279436302294e-16,
+    "tol": 1e-10,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "block force = shaking force, rot+50% CW (rel)",
+    "value": 6.413095975154306e-16,
+    "tol": 1e-10,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "\u222eT d\u03b8 vs \u222ep dV (rel)",
+    "value": 4.733651069251954e-06,
+    "tol": 0.002,
+    "passed": true,
+    "detail": "485.20 J vs 485.19 J"
+  },
+  {
+    "check": "100% rotating CW: lateral (x) shaking force / recip primary",
+    "value": 2.2579442079189123e-16,
+    "tol": 1e-10,
+    "passed": true,
+    "detail": "(G_x is exactly harmonic -> x cancels exactly)"
+  },
+  {
+    "check": "rot+100% recip CW: peak |F_x| / recip primary \u2212 1 (force moves to x)",
+    "value": 0.0,
+    "tol": 1e-10,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "free ODE energy drift (rel), gas off",
+    "value": 3.94939256599359e-08,
+    "tol": 1e-07,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "CAD: gudgeon-pin centre \u2212 big-end centre \u2212 l (m)",
+    "value": -1.2080382388868216e-09,
+    "tol": 5e-05,
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "check": "CAD: crank-pin to main-journal offset \u2212 r (m)",
+    "value": 5.77419986824701e-11,
+    "tol": 5e-05,
+    "passed": true,
+    "detail": ""
+  }
+]
