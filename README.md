@@ -1,6 +1,6 @@
 # Dynamics of a 3.0 L V10 Race-Engine Crank Train at 14 000 rpm
 
-Final project, Dynamics. This is a single-cylinder slider-crank analysis built on real CAD geometry: piston and pin, titanium con-rod, and one throw of a hollow V10 crankshaft. It includes a design study of bolt-on counterweight options.
+This is a single-cylinder slider-crank analysis built on real CAD geometry: piston and pin, titanium con-rod, and one throw of a hollow V10 crankshaft. It includes a design study of bolt-on counterweight options.
 
 <p align="center">
   <img src="results/animations/cad_motion.gif" width="900"><br>
@@ -34,7 +34,7 @@ Final project, Dynamics. This is a single-cylinder slider-crank analysis built o
 
 ## 1. System and motivation
 
-> ✏️ **Author's section.** Write this in your own words: why a piston and crankshaft, why a V10 race engine, and what you wanted to learn. The assignment requires that the system choice and high-level decisions are yours.
+The system being studied in this project is a slider-crank system. In particular, this project analyzes interchangeable bolt-on counterweights for a single piston, rod, and representative section of the crankshaft. This counterweight style is used in high-performance racing crankshafts, allowing relatively easy tuning of a single crankshaft, reduced counterweight radius, and the ability to adjust total crankshaft weight to meet race regulations without remanufacturing an entirely new crankshaft. This project focuses on a high-RPM, naturally aspirated 3.0L V10 engine reminiscent of those used in Formula 1 from 1995 to 2005, resulting in 300cc swept displacement per cylinder. Although not a direct component of the analysis here, the model used for the crankshaft imitates Honda's hollow crankshaft concept, developed by their Formula 1 team starting around 2004.
 
 **Operating point and key numbers**
 
@@ -49,7 +49,7 @@ Final project, Dynamics. This is a single-cylinder slider-crank analysis built o
 
 ## 2. CAD model
 
-All parts are in [`cad/step/`](cad/step). The STEP files for the piston, rod and crank section share one origin at TDC. That origin is the big-end centre, with $+y$ along the bore and $+z$ along the crank axis. Loading them together therefore reproduces the assembly.
+All parts are in [`cad/step/`](cad/step). The STEP files for the piston, rod, and crank section share one origin at TDC. That origin is the big-end center, with $+y$ along the bore and $+z$ along the crank axis. Loading them together therefore reproduces the assembly.
 
 | File | Part | Mass |
 |---|---|---|
@@ -64,7 +64,7 @@ All parts are in [`cad/step/`](cad/step). The STEP files for the piston, rod and
   <img src="results/figures/cad_full_crankshaft.png" width="520">
 </p>
 
-**Mass properties from CAD.** `src/mass_properties.py` tessellates each STEP body with OpenCASCADE through `cascadio`, then integrates volume, COM and inertia tensor with `trimesh`. Each body gets a material density: 2618 aluminium piston, steel pin, Ti-6Al-4V rod, and steel shells, bolts and crank. With these densities the CAD volumes reproduce the given masses within 0.13%, so the material assumptions are consistent. The CAD also reproduces the given COM locations to within 0.03 mm.
+**Mass properties from CAD.** `src/mass_properties.py` tessellates each STEP body with OpenCASCADE through `cascadio`, then integrates volume, COM, and inertia tensor with `trimesh`. Each body gets a material density: 2618 aluminum piston, steel pin, Ti-6Al-4V rod, and steel shells, bolts, and crank. With these densities, the CAD volumes reproduce the given masses within 0.13%, so the material assumptions are consistent. The CAD also reproduces the given COM locations to within 0.03 mm.
 
 | | from CAD | given |
 |---|---|---|
@@ -135,7 +135,7 @@ $$
 x_b=1-\exp\!\left[-a\left(\tfrac{\theta-\theta_0}{\Delta\theta}\right)^{m+1}\right]
 $$
 
-The open cycle is modelled with a smoothstep blowdown after EVO, an exhaust back-pressure and an intake pressure. All inputs are in [`src/params.py`](src/params.py).
+The open cycle is modeled with a smoothstep blowdown after EVO, an exhaust back-pressure, and an intake pressure. All inputs are in [`src/params.py`](src/params.py).
 
 | Assumed input | Value |
 |---|---|
@@ -158,7 +158,7 @@ These are plausible for an early-2000s 3.0 L V10 at that speed.
 
 ## 6. Dynamics: forces, torque, bearing loads
 
-The Newton–Euler equations for piston, rod and crank are solved in closed form at every crank angle. With crank speed prescribed, there are 7 unknowns: $\vec F_P$, $\vec F_A$, $N$, $\vec F_O$ and $T$. See [`docs/derivation.md` §4](docs/derivation.md#4-newtoneuler-prescribed-crank-speed).
+The Newton–Euler equations for piston, rod, and crank are solved in closed form at every crank angle. With crank speed prescribed, there are 7 unknowns: $\vec F_P$, $\vec F_A$, $N$, $\vec F_O$ and $T$. See [`docs/derivation.md` §4](docs/derivation.md#4-newtoneuler-prescribed-crank-speed).
 
 ![forces and torque](results/figures/05_forces_torque.png)
 
@@ -203,9 +203,9 @@ The crank is a bolt-on counterweight design, so the counterweight is a free desi
 - **Peak and average load pull in different directions.** Peak fired main-bearing load is lowest with about 0% reciprocating balance (31.8 kN at −10%). At firing TDC, the counterweight's centrifugal force points down, the same direction as the gas load. RMS load is lowest at about **35%** reciprocating (14.3 kN), and shaking force is lowest at about **60%**.
 - With 100% rotating balance, the lateral (x) shaking force is exactly zero. Only the reciprocating primary and secondary remain along the bore axis. Balancing 100% of the reciprocating mass just rotates the primary force 90°, moving it into the x-direction. It does not remove it.
 - **Steel won't fit.** Steel counterweights above about 50% reciprocating exceed the 15 mm web band. This is why race cranks use tungsten.
-- Counterweight inertia is a real cost. Going from 100% rotating to 100% reciprocating roughly doubles the throw's rotating inertia, which slows engine response. The free-motion simulation (§8) shows the flip side: that inertia also smooths the speed fluctuation.
+- Counterweight inertia is a real cost. Switching from 100% rotating to 100% reciprocating roughly doubles the throw's rotating inertia, slowing engine response. The free-motion simulation (§8) shows the flip side: inertia also smooths speed fluctuations.
 
-> ✏️ **Author's decision.** State which option you would pick and why, for example the trade-off between peak and RMS bearing load, transient response, and mass. Note that in the full V10, the primary forces are largely balanced across the five throws. So per-throw counterweighting is mainly about main-bearing load and crank bending, not vibration.
+ ✏️ **Author's decision.** State which option you would pick and why, for example, the trade-off between peak and RMS bearing load, transient response, and mass. Note that in the full V10, the primary forces are largely balanced across the five throws. So per-throw counterweighting is mainly about main-bearing load and crank bending, not vibration.
 
 ## 8. Free-motion simulation (crank speed not prescribed)
 
@@ -287,10 +287,10 @@ The scripts can also be run individually from the repo root, e.g. `python src/ve
 ## 12. Assumptions and limitations
 
 - **Rigid, planar bodies.** The model has no crank torsion or bending, no rod elasticity, and no bearing clearances or oil film. At 14 000 rpm, crank torsional vibration is real and would need a multi-body or FE model.
-- **Zero pin offset and zero friction.** Ring, skirt and bearing friction are neglected. The piston side thrust is computed but does no work.
+- **Zero pin offset and zero friction.** Ring, skirt, and bearing friction are neglected. The piston side thrust is computed but does no work.
 - **Single cylinder.** In the real V10, two rods share each crank-pin (the representative section carries ½ pin and one rod), and five throws interact. The V10 torque superposition assumes identical cylinders and even 72° firing.
-- **The pressure curve is a model, not measured data.** It is single-zone, uses lumped heat loss and an idealised gas exchange. Its parameters are tuned to give a plausible peak pressure and IMEP.
-- **Counterweight geometry is a concept.** It is an annular sector sized to fit the web band. A real part would need bolt-load, stress and clearance checks against the actual crankcase.
+- **The pressure curve is a model, not measured data.** It is single-zone, uses lumped heat loss and an idealized gas exchange. Its parameters are tuned to give a plausible peak pressure and IMEP.
+- **Counterweight geometry is a concept.** It is an annular sector sized to fit the web band. A real part would need bolt-load, stress, and clearance checks against the actual crankcase.
 - **The two-mass rod model is used only for counterweight sizing.** All forces use the exact rod $I_G$ from CAD.
 - **Uniform density per body.** This approximates the CAD inertia. The mass is matched exactly, and COMs match the given values within 0.03 mm.
 
