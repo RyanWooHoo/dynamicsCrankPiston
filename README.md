@@ -1,15 +1,15 @@
 # Dynamics of a 3.0 L V10 Race-Engine Crank Train at 14 000 rpm
 
-This is a single-cylinder slider-crank analysis built on real CAD geometry: piston and pin, titanium con-rod, and one throw of a hollow V10 crankshaft. It includes a design study of bolt-on counterweight options.
+This single-cylinder slider-crank analysis is built on real CAD geometry: piston and pin, titanium con-rod, and one throw of a hollow V10 crankshaft. It includes a design study of bolt-on counterweight options.
 
 <p align="center">
   <img src="results/animations/cad_motion.gif" width="900"><br>
-  <em>The STEP models are driven by the analytical kinematics: an iso view, and a front view showing the body frames {O}, {C}@A, {R}@G and {P}@P. The counterweight is the "rotating + 50 % reciprocating" option.</em>
+  <em>The STEP models are driven by the analytical kinematics: an iso view and a front view showing the body frames {O}, {C}@A, {R}@G, and {P}@P. The counterweight is the "rotating + 50 % reciprocating" option.</em>
 </p>
 
 <p align="center">
   <img src="results/animations/mechanism_dynamics.gif" width="900"><br>
-  <em>One full four-stroke cycle (720°). The mechanism shows its frames, point traces and the live main-bearing force vector, alongside the piston x/v/a and crank torque.</em>
+  <em>One full four-stroke cycle (720°). The mechanism shows its frames, point traces, and the live main-bearing force vector, alongside the piston x/v/a and crank torque.</em>
 </p>
 
 ---
@@ -81,19 +81,14 @@ The rod's real inertia is **16% lower** than the two-mass model value $m_r l_G (
 
 | Frame / point | Origin | Orientation | Motion |
 |---|---|---|---|
-| **{O}** inertial | **O**, main-bearing centre | $y_O$ along the bore toward the head, $z_O$ along the crank axis (same as CAD) | fixed |
+| **{O}** inertial | **O**, main-bearing center | $y_O$ along the bore toward the head, $z_O$ along the crank axis (same as CAD) | fixed |
 | **{C}** crank-fixed | O (drawn at A) | $R_z(\theta)$: $y_C$ points at the crank-pin | pure rotation |
 | **{R}** rod-fixed | **G**, rod COM | $R_z(-\phi)$: $y_R$ along A→P | general plane motion |
-| **{P}** piston | **P**, gudgeon-pin centre | parallel to {O} | pure translation |
-| point **A** | crank-pin / big-end centre | — | circle, radius $r$ |
+| **{P}** piston | **P**, gudgeon-pin center | parallel to {O} | pure translation |
+| point **A** | crank-pin / big-end center | — | circle, radius $r$ |
 | point **C** | crank COM (moves with the counterweight choice) | — | circle, radius $e_c$ |
 
-> ✏️ **Author's section.** Explain in your own words why you picked these points. A starting outline:
-> - **O**: the only fixed point, and where the main-bearing reaction acts, which the counterweight study is all about.
-> - **A**: the interface between the rotating and reciprocating parts. It moves on a circle, and the big-end bearing load acts here.
-> - **G**: the rod COM, where the rod's inertial force acts. It has the most complex motion (an oval path), which is why the rod is the hardest body.
-> - **P**: it has straight-line motion and is the source of the reciprocating inertia force and the piston side thrust.
-> - **C**: it moves when counterweight is added, which is the design variable.
+**O** is the only fixed point in this analysis and is where the main bearing reaction acts, which is the focus of this counterweight study. **P** represents the piston's reciprocating straight-line motion. **A** represents the interface between the rotating and reciprocating parts, also known as the big-end bearing, or rod journal. **G**, the connecting rod COM, was chosen as it is where the rod's inertial force acts. It has the most complex motion, whch is why the rod is the most difficult body to analyze. **C** is the design variable of this study, the counterweight COM.
 
 ## 4. Kinematics
 
@@ -236,7 +231,7 @@ An isolated cylinder swings by ±15% around its mean speed. This is the physical
 | Work–energy: $\oint T\,d\theta$ = $\oint p\,dV$ | 485.20 J vs 485.19 J |
 | 100% rotating counterweight → zero lateral shaking; 100% reciprocating → primary moves fully to x | exact |
 | Free ODE, gas off: kinetic energy conserved | drift 4 × 10⁻⁸ |
-| **CAD consistency:** gudgeon-pin centre − big-end centre = l, and crank-pin − main-journal = r, measured from the STEP meshes | < 10⁻⁸ m |
+| **CAD consistency:** gudgeon-pin center − big-end center = l, and crank-pin − main-journal = r, measured from the STEP meshes | < 10⁻⁸ m |
 | Counterweight STL mass and centroid vs. analytical sizing | 0.02% |
 
 ## 10. How to run
