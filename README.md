@@ -1,4 +1,4 @@
-# Dynamics of a 3.0 L V10 Race-Engine Crank Train at 14 000 rpm
+# Dynamics of a 3.0 L V10 Race-Engine Crank Train at 14,000 rpm
 
 This single-cylinder slider-crank analysis is built on real CAD geometry: piston and pin, titanium con-rod, and one throw of a hollow V10 crankshaft. It includes a design study of bolt-on counterweight options.
 
