@@ -199,8 +199,8 @@ The crank is a bolt-on counterweight design, so the counterweight is a free desi
 - With 100% rotating balance, the lateral (x) shaking force is exactly zero. Only the reciprocating primary and secondary remain along the bore axis. Balancing 100% of the reciprocating mass just rotates the primary force 90°, moving it into the x-direction. It does not remove it.
 - **Steel won't fit.** Steel counterweights above about 50% reciprocating exceed the 15 mm web band. This is why race cranks use tungsten.
 - Counterweight inertia is a real cost. Switching from 100% rotating to 100% reciprocating roughly doubles the throw's rotating inertia, slowing engine response. The free-motion simulation (§8) shows the flip side: inertia also smooths speed fluctuations.
-
- ✏️ **Author's decision.** State which option you would pick and why, for example, the trade-off between peak and RMS bearing load, transient response, and mass. Note that in the full V10, the primary forces are largely balanced across the five throws. So per-throw counterweighting is mainly about main-bearing load and crank bending, not vibration.
+ 
+Note that in the full V10, the primary forces are largely balanced across the five throws. So, per-throw counterweighting is mainly about main-bearing load and crank bending, not vibration. Thus, the crankshaft-only mass and 100% rotating mass counterweight options, while showing higher shaking force peaks and main bearing RMS values, likely represent better options in more highly strung race engines where more frequent internal rebuilds are permissible, since they allow large reductions in engine rotating mass and inertia. The rotating weight + 50% reciprocating weight option, commonly used in mass-production passenger vehicle engines, makes more sense for applications where long-term durability trumps absolute performance.
 
 ## 8. Free-motion simulation (crank speed not prescribed)
 
